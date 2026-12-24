@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#140924" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Miss You" />
+  <title>Miss You — VAIBYY &amp; TASHIN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Syne:wght@700;800&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0c0618;
+      --text: #fff9f5;
+      --muted: rgba(255, 249, 245, 0.78);
+      --glass: rgba(255, 255, 255, 0.1);
+      --border: rgba(255, 255, 255, 0.22);
+      --pink: #ff6e9c;
+      --peach: #ffd6a5;
+      --font-display: "Syne", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+      background:
+        radial-gradient(circle at 20% 18%, rgba(255, 92, 138, 0.3), transparent 46%),
+        radial-gradient(circle at 82% 84%, rgba(124, 92, 255, 0.32), transparent 48%),
+        linear-gradient(160deg, #100621 0%, #260d3d 52%, #4a1540 100%);
+    }
+
+    .app {
+      width: 100%;
+      max-width: 410px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      text-align: center;
+    }
+
+    .top-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pink);
+      box-shadow: 0 0 12px var(--pink);
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.55; }
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.9rem, 7vw, 2.35rem);
+      line-height: 1.06;
+      letter-spacing: -0.025em;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+      max-width: 32ch;
+    }
+
+    /* Setup banner (auto-hides once real topic names are filled in) */
+    .setup-banner {
+      display: none;
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 214, 165, 0.16);
+      border: 1px solid rgba(255, 214, 165, 0.42);
+      font-size: 12px;
+      color: var(--peach);
+      line-height: 1.4;
+    }
+    .setup-banner.show { display: block; }
+
+    /* Role selector */
+    .role-row {
+      display: flex;
+      gap: 8px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .role-btn {
+      border: 0;
+      border-radius: 999px;
+      padding: 8px 18px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .role-btn.active {
+      background: #fff;
+      color: #2b0f3a;
+    }
+
+    /* Mood chips */
+    .moods {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 7px;
+      max-width: 360px;
+    }
+
+    .mood-btn {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+      font-family: var(--font-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+
+    .mood-btn.active {
+      background: rgba(255, 110, 156, 0.34);
+      border-color: #ff9ec2;
+    }
+
+    .mood-btn:active { transform: scale(0.94); }
+
+    /* Giant glowing Miss You heart button */
+    .heart-wrap {
+      position: relative;
+      display: grid;
+      place-items: center;
+      margin: 4px 0;
+    }
+
+    .heart-ring {
+      position: absolute;
+      width: 204px;
+      height: 204px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 145, 185, 0.38);
+      animation: ripple 2.6s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes ripple {
+      0% { transform: scale(0.84); opacity: 0.75; }
+      100% { transform: scale(1.22); opacity: 0; }
+    }
+
+    .miss-btn {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 224, 236, 0.55);
+      background: radial-gradient(circle at 32% 28%, #ff9ec2 0%, #ef477d 56%, #9b1d53 100%);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow:
+        0 20px 52px rgba(255, 70, 130, 0.48),
+        inset 0 4px 12px rgba(255, 255, 255, 0.35);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .miss-btn:hover { transform: scale(1.04); }
+    .miss-btn:active { transform: scale(0.92); }
+    .miss-btn:disabled { opacity: 0.78; cursor: wait; }
+
+    .miss-emoji { font-size: 3.1rem; line-height: 1; }
+    .miss-label {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    /* Sweet note card */
+    .note-card {
+      width: 100%;
+      min-height: 92px;
+      padding: 15px 16px;
+      border-radius: 20px;
+      background: var(--glass);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .status-line {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--peach);
+      letter-spacing: 0.03em;
+    }
+
+    .note-text {
+      font-size: 14.5px;
+      line-height: 1.48;
+      color: rgba(255, 249, 245, 0.94);
+    }
+
+    /* Stats row */
+    .stats-row {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+    }
+
+    .stat-box {
+      padding: 11px 8px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.28rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-lbl {
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .footer-tip {
+      font-size: 11.5px;
+      color: rgba(255, 249, 245, 0.56);
+    }
+
+    /* Burst hearts */
+    .burst-heart {
+      position: fixed;
+      font-size: 22px;
+      pointer-events: none;
+      z-index: 99;
+      animation: fly 1.45s ease-out forwards;
+    }
+
+    @keyframes fly {
+      0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.35) rotate(var(--rot)); }
+    }
+
+    :focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .dot, .heart-ring, .burst-heart { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="top-pill">
+      <span class="dot" aria-hidden="true"></span>
+      <span>1,923 km • Connected</span>
+    </div>
+
+    <h1>Daily "Miss You"</h1>
+    <p class="subtitle">Tap the heart whenever you think of me — my phone lights up instantly.</p>
+
+    <div class="setup-banner" id="setupBanner">
+      Demo mode: Replace <strong>YOUR_SECRET_TOPIC</strong> in the code so real phone notifications turn on!
+    </div>
+
+    <div class="role-row" role="group" aria-label="Choose who is using this phone">
+      <button class="role-btn" id="roleTashin" type="button">I'm TASHIN</button>
+      <button class="role-btn" id="roleVaibyy" type="button">I'm VAIBYY</button>
+    </div>
+
+    <div class="moods" id="moodsWrap" role="group" aria-label="Pick a quick mood"></div>
+
+    <div class="heart-wrap">
+      <div class="heart-ring" aria-hidden="true"></div>
+      <button class="miss-btn" id="missBtn" type="button">
+        <span class="miss-emoji" aria-hidden="true">💗</span>
+        <span class="miss-label">I Miss You</span>
+      </button>
+    </div>
+
+    <div class="note-card" aria-live="polite">
+      <div class="status-line" id="statusLine">Ready whenever you are 🤍</div>
+      <p class="note-text" id="noteText">Pick a mood above (optional) and tap the heart.</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-num" id="todayCount">0</div>
+        <div class="stat-lbl">Today</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="totalCount">0</div>
+        <div class="stat-lbl">Total</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num" id="lastTime">—</div>
+        <div class="stat-lbl">Last Tap</div>
+      </div>
+    </div>
+
+    <p class="footer-tip">Add to your phone Home Screen to use it like a real app ✨</p>
+  </main>
+
+  <script>
+    // =========================================================================
+    //  ✏️  STEP 1: REPLACE THESE 2 TOPIC NAMES WITH YOUR OWN RANDOM ONES
+    //  Example: "vt-to-vaibyy-9x4k2m7q" and "vt-to-tashin-3p8w5n1z"
+    //  (Make them random so strangers can't guess them!)
+    // =========================================================================
+    const CONFIG = {
+      topicForVaibyy: "vt-to-vaibyy-9x4k2m7q", // Vaibyy subscribes to this on ntfy app
+      topicForTashin: "vt-to-tashin-3p8w5n1z", // Tashin subscribes to this on ntfy app
+
+      moods: [
+        "Missing you lots 🥺",
+        "Sending a tight hug 🫂",
+        "Can't sleep 🌙",
+        "MUJHE BHUK LAGI HAI 🍜",
+        "Thinking of our first meet ✈️"
+      ],
+
+      sweetNotes: [
+        "Same sky, different cities — still completely yours.",
+        "I wish I could teleport across those 1,923 km right now.",
+        "No matter how busy I am, you're always my favorite thought.",
+        "One day closer to turning our calls into real hugs.",
+        "Just a reminder: you're still the best decision I ever made.",
+        "MISSING YOU DARLOO — even more than yesterday.",
+        "Every tap is one extra second added to our first real hug.",
+        "Good thing you tapped… I was literally just thinking about you."
+      ]
+    };
+    // =========================================================================
+
+    const isDemo =
+      CONFIG.topicForVaibyy.startsWith("YOUR_SECRET_") ||
+      CONFIG.topicForTashin.startsWith("YOUR_SECRET_");
+
+    if (isDemo) document.getElementById("setupBanner").classList.add("show");
+
+    const roleTashin = document.getElementById("roleTashin");
+    const roleVaibyy = document.getElementById("roleVaibyy");
+    const moodsWrap = document.getElementById("moodsWrap");
+    const missBtn = document.getElementById("missBtn");
+    const statusLine = document.getElementById("statusLine");
+    const noteText = document.getElementById("noteText");
+
+    let role = "tashin";
+    let selectedMood = CONFIG.moods[0];
+    let noteIdx = 0;
+    let totalCount = 0;
+    let todayCount = 0;
+    let lastTime = "—";
+    let lastDay = "";
+
+    const todayKey = () => new Date().toISOString().slice(0, 10);
+
+    function loadState() {
+      try {
+        role = localStorage.getItem("vt_miss_role") || "tashin";
+        totalCount = Number(localStorage.getItem("vt_miss_total") || "0");
+        todayCount = Number(localStorage.getItem("vt_miss_today") || "0");
+        lastDay = localStorage.getItem("vt_miss_day") || todayKey();
+        lastTime = localStorage.getItem("vt_miss_last") || "—";
+        if (lastDay !== todayKey()) {
+          todayCount = 0;
+          lastDay = todayKey();
+        }
+      } catch {}
+      updateRoleUI();
+      updateStatsUI();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem("vt_miss_role", role);
+        localStorage.setItem("vt_miss_total", String(totalCount));
+        localStorage.setItem("vt_miss_today", String(todayCount));
+        localStorage.setItem("vt_miss_day", lastDay);
+        localStorage.setItem("vt_miss_last", lastTime);
+      } catch {}
+    }
+
+    function updateRoleUI() {
+      roleTashin.classList.toggle("active", role === "tashin");
+      roleVaibyy.classList.toggle("active", role === "vaibyy");
+    }
+
+    function updateStatsUI() {
+      document.getElementById("todayCount").textContent = String(todayCount);
+      document.getElementById("totalCount").textContent = String(totalCount);
+      document.getElementById("lastTime").textContent = lastTime;
+    }
+
+    roleTashin.addEventListener("click", () => { role = "tashin"; updateRoleUI(); saveState(); });
+    roleVaibyy.addEventListener("click", () => { role = "vaibyy"; updateRoleUI(); saveState(); });
+
+    // Mood buttons
+    CONFIG.moods.forEach((mood, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `mood-btn${idx === 0 ? " active" : ""}`;
+      b.textContent = mood;
+      b.addEventListener("click", () => {
+        selectedMood = mood;
+        moodsWrap.querySelectorAll(".mood-btn").forEach((el) => el.classList.remove("active"));
+        b.classList.add("active");
+      });
+      moodsWrap.append(b);
+    });
+
+    function spawnHearts() {
+      const rect = missBtn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const emojis = ["💗", "❤️", "🫂", "✨", "🤍"];
+      for (let i = 0; i < 16; i++) {
+        const node = document.createElement("span");
+        node.className = "burst-heart";
+        node.textContent = emojis[i % emojis.length];
+        node.style.left = `${cx}px`;
+        node.style.top = `${cy}px`;
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+        const dist = 75 + Math.random() * 115;
+        node.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
+        node.style.setProperty("--dy", `${Math.sin(angle) * dist - 55}px`);
+        node.style.setProperty("--rot", `${(Math.random() - 0.5) * 90}deg`);
+        document.body.append(node);
+        setTimeout(() => node.remove(), 1500);
+      }
+    }
+
+    function nextSweetNote() {
+      const text = CONFIG.sweetNotes[noteIdx % CONFIG.sweetNotes.length];
+      noteIdx += 1;
+      return text;
+    }
+
+    missBtn.addEventListener("click", async () => {
+      missBtn.disabled = true;
+      if (navigator.vibrate) navigator.vibrate([40, 30, 40]);
+      spawnHearts();
+
+      const sender = role === "tashin" ? "TASHIN" : "VAIBYY";
+      const targetName = role === "tashin" ? "VAIBYY" : "TASHIN";
+      const targetTopic = role === "tashin" ? CONFIG.topicForVaibyy : CONFIG.topicForTashin;
+
+      // Update counters
+      if (lastDay !== todayKey()) { todayCount = 0; lastDay = todayKey(); }
+      todayCount += 1;
+      totalCount += 1;
+      lastTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      saveState();
+      updateStatsUI();
+      noteText.textContent = nextSweetNote();
+
+      if (isDemo) {
+        statusLine.textContent = `Demo tap saved! Add ntfy topics to ping ${targetName}'s phone`;
+      } else {
+        statusLine.textContent = `Sending to ${targetName}…`;
+        try {
+          const url = `https://ntfy.sh/${encodeURIComponent(targetTopic)}?title=${encodeURIComponent(`${sender} misses you!`)}`;
+          const res = await fetch(url, {
+            method: "POST",
+            body: `${selectedMood} (Tap #${totalCount})`
+          });
+          if (res.ok) {
+            statusLine.textContent = `Sent straight to ${targetName}'s phone! 💗`;
+          } else {
+            statusLine.textContent = `Couldn't send notification — check topic name.`;
+          }
+        } catch {
+          statusLine.textContent = `No internet right now — tap saved locally.`;
+        }
+      }
+
+      setTimeout(() => { missBtn.disabled = false; }, 1600);
+    });
+
+    loadState();
+  </script>
+</body>
+</html>
